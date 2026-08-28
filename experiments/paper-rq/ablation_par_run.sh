@@ -1,13 +1,14 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # N-lane parallel scheduler (N read from output_runs/.max_lanes each loop, default 2).
 # Runs at most N AUTs concurrently, never the same AUT twice. Each agent_launcher call uses
 # --no-stop-existing so concurrent launchers don't kill each other.
 # Covers: cleanbase_r3 (3rd baseline) + Ablation A (profiles) + Ablation C (policy toggles).
-cd /home/maple/AgentOccam/aiguide_standalone || exit 1
-source /home/maple/AgentOccam/key.sh 2>/dev/null
-PY=/home/maple/AgentOccam/.venv/bin/python
-LOG=/home/maple/AgentOccam/aiguide_standalone/output_runs/ablation_AC_orchestrator.log
-LANEF=/home/maple/AgentOccam/aiguide_standalone/output_runs/.max_lanes
+cd ${PROJECT_ROOT} || exit 1
+source ${PROJECT_ROOT}/key.sh 2>/dev/null
+PY=${PROJECT_ROOT}/.venv/bin/python
+LOG=${PROJECT_ROOT}/output_runs/ablation_AC_orchestrator.log
+LANEF=${PROJECT_ROOT}/output_runs/.max_lanes
 log(){ echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 lanes(){
   local f; f=$(cat "$LANEF" 2>/dev/null)

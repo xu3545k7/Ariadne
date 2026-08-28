@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # 補跑 gadael：全 AUT 驗證裡只有它兩次都被腳本問題打斷，其餘五個數據有效。
 #
 # 前兩次失敗的原因（都不是 agent 的問題）：
@@ -12,10 +13,10 @@
 # 本輪：gadael 單獨跑、記憶體上限放寬、不動其他容器。
 # ENABLE_AUT_SPECIFIC_RECIPES 不設（預設 0）＝ 零 AUT 專屬行為。
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 exec >>"$BASE/gadael_dehardcode_rerun.log" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 cd "$BASE" || exit 1
 # shellcheck source=scripts/wait_for_quiet_host.sh
 source "$BASE/scripts/wait_for_quiet_host.sh"

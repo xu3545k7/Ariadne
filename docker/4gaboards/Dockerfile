@@ -8,6 +8,12 @@ COPY docker/4gaboards_db_init.js /app/coverage/agentoccam_db_init.js
 COPY docker/4gaboards/start.sh /usr/local/bin/4gaboards-start.sh
 
 RUN chmod +x /usr/local/bin/4gaboards-start.sh \
+    && cd /app \
+    && npm ci --ignore-scripts \
+    && cd /app/client \
+    && npm ci \
+    && cd /app/server \
+    && npm ci --omit=dev \
     && cd /app/client \
     && NODE_ENV=production BROWSER_COVERAGE=1 npm run build \
     && rm -rf /app/server/public/build \

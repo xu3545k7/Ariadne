@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # 去硬編碼後的全 AUT 回歸驗證（n=1，六個應用各跑一次 60 分鐘）。
 #
 # 為什麼要跑全部而不只 gadael：這批改動是全域的 ——
@@ -25,8 +26,8 @@
 #
 # Launch: setsid nohup ./experiments/repeat-measurement/all_aut_dehardcode_validation.sh >/dev/null 2>&1 &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/all_aut_dehardcode_validation.log
 # --no-stop-existing 是必要的：launcher 預設 stop_existing=True，會 _terminate_agents()
 # 殺掉其他正在跑的 agent 並 _stop_all_aut_containers() 停掉所有 AUT 容器。
@@ -35,7 +36,7 @@ LOG=$BASE/all_aut_dehardcode_validation.log
 COMMON="--no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 8000"
 
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 cd "$BASE" || exit 1
 # shellcheck source=scripts/wait_for_quiet_host.sh
 source "$BASE/scripts/wait_for_quiet_host.sh"

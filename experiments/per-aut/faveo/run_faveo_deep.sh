@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Faveo 30-min headed deep audit with LLM enabled
 set -euo pipefail
 
-source /home/maple/AgentOccam/key.sh
+source ${PROJECT_ROOT}/key.sh
 
 export AUT_NAME=faveo
 export AUT_PORT=3003
@@ -10,7 +11,7 @@ export AUT_HOST=localhost
 export CONTAINER_NAME="docker-faveo_helpdesk_with_coverage_3003-1"
 export AUT_IMAGE="ntutselab/faveo_helpdesk_with_coverage"
 export ISTANBUL_COVERAGE_URL="http://localhost:3006"
-export PYTHON_BIN="/home/maple/AgentOccam/.venv/bin/python"
+export PYTHON_BIN="${PROJECT_ROOT}/.venv/bin/python"
 export HEADED_MODE=1
 export TIMEOUT_MIN=30
 export ENABLE_DEEP_AUDIT=1

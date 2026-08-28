@@ -2,7 +2,7 @@ from pathlib import Path
 
 
 def test_agilefant_candidate_compose_and_dockerfile_exist():
-    root = Path("/home/maple/AgentOccam/aiguide_standalone")
+    root = Path(__file__).resolve().parents[1]
     compose = root / "docker" / "temac_candidates" / "agilefant_candidate_3204.yml"
     dockerfile = root / "docker" / "agilefant" / "Dockerfile"
     start_script = root / "docker" / "agilefant" / "start.sh"

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Validate the parabank ACCOUNT-harvest fix: parabank's account numbers live only in generic
 # ?id= params (activity.htm?id=<accountNo>) which the noun-prefixed harvester couldn't key,
 # so the ACCOUNT pool stayed empty -> billpay/transfer reference fields got "Account is
@@ -6,11 +7,11 @@
 # account numbers into the ACCOUNT pool. Expect: reuse up, "is required" down, coverage stable
 # nearer the high end. n=3.
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone; PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}; PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/parabank_acctfix.log
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 8000"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=== parabank acctfix n=3 up $(date -Is) pid=$$ — waiting for VSCode + idle ==="
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }
 agent_up() { pgrep -u "$USER" -f "agent_launcher.py" >/dev/null 2>&1; }

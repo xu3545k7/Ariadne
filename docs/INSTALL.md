@@ -5,8 +5,8 @@
 ```bash
 cd aiguide_standalone
 ./setup_env.sh --venv          # deps + Chromium into ./.venv, then verify
-nano ../key.sh                 # paste your OPENAI_API_KEY
-source ../key.sh
+nano key.sh                    # paste your OPENAI_API_KEY
+source ./key.sh
 ./run_aiguide_python.sh        # first run: TimeOff on port 3001
 ```
 
@@ -69,7 +69,7 @@ python check_env.py
 1. `PYTHON_BIN` already exported
 2. `AIGUIDE_PYTHON`
 3. `aiguide_standalone/.venv/bin/python`
-4. `/home/maple/ana/bin/python` (the original dev machine's conda env)
+4. the Python interpreter currently running the launcher
 5. `python3` on `PATH`
 
 So `./setup_env.sh --venv` is enough — nothing else needs configuring. To force
@@ -79,19 +79,19 @@ a specific one: `export PYTHON_BIN=/path/to/python`.
 
 ## API keys
 
-Keys live in `key.sh` at the repo root (one level above this directory):
+Keys live in `key.sh` at the repository root:
 
 ```bash
-cp ../key.sh.example ../key.sh
-chmod 600 ../key.sh
-# edit ../key.sh, set OPENAI_API_KEY_gpt_4o_mini
+touch key.sh
+chmod 600 key.sh
+# edit key.sh, set OPENAI_API_KEY_gpt_4o_mini
 ```
 
 `setup_env.sh` creates it from the template automatically if it is missing.
 
 Two ways it gets used, both supported:
 
-- `source ../key.sh` before running a script;
+- `source ./key.sh` before running a script;
 - `launcher.py` / `parallel_env.py` source it themselves and pick up every
   `*_API_KEY` — so the GUI works without a pre-sourced shell.
 
@@ -146,7 +146,7 @@ Compose, the compose files and local AUT images, and the key file.
 ## Running
 
 ```bash
-source ../key.sh
+source ./key.sh
 
 ./run_aiguide_python.sh                      # single run (defaults to timeoff)
 AUT_NAME=nodebb AUT_PORT=4567 ./run_aiguide_python.sh
@@ -180,5 +180,5 @@ tests** — run pytest from the parent directory:
 and back in.
 
 **401 from the LLM** — a stale `OPENAI_API_KEY` in your shell shadowing
-`key.sh`. `unset OPENAI_API_KEY && source ../key.sh`. The launchers prefer the
+`key.sh`. `unset OPENAI_API_KEY && source ./key.sh`. The launchers prefer the
 model-specific `OPENAI_API_KEY_<model>` entry for exactly this reason.

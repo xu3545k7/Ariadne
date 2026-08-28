@@ -1,6 +1,7 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Do NOT use set -e: one AUT failure must not abort the batch
-cd /home/maple/AgentOccam/aiguide_standalone
+cd ${PROJECT_ROOT}
 echo "═══════════════════════════════════════════════════"
 echo "  Batch Run: 2 AUTs — Profile: custom"
 echo "═══════════════════════════════════════════════════"
@@ -51,13 +52,13 @@ export OPENAI_API_KEY_gpt_5_mini='[REDACTED]'
 export PHASE_SWITCH_STALL_STEPS='25'
 export PLAYWRIGHT_HEADLESS='0'
 export PLAYWRIGHT_SLOW_MO='300'
-export PYTHON_BIN='/home/maple/ana/bin/python'
+export PYTHON_BIN="${PROJECT_ROOT}/.venv/bin/python"
 export TIMEOUT_MIN='180'
 export TWO_PHASE='1'
 export OPENAI_API_KEY='[REDACTED]'
 
 echo "[Batch] docker-compose up: timeoff"
-docker compose -f /home/maple/AgentOccam/aiguide_standalone/docker/timeoff_management_with_coverage_3001.yml up -d
+docker compose -f ${PROJECT_ROOT}/docker/timeoff_management_with_coverage_3001.yml up -d
 echo "[Batch] Waiting for timeoff health check..."
 for _i in $(seq 1 300); do
   curl -sf -o /dev/null http://localhost:3001/login/ && echo '[Batch] timeoff ready' && break
@@ -67,7 +68,7 @@ done
 echo "[Batch] Running agent on timeoff..."
 bash run_aiguide_python.sh || echo '[Batch] WARNING: timeoff exited with error (continuing batch)'
 echo "[Batch] docker-compose down: timeoff"
-docker compose -f /home/maple/AgentOccam/aiguide_standalone/docker/timeoff_management_with_coverage_3001.yml down
+docker compose -f ${PROJECT_ROOT}/docker/timeoff_management_with_coverage_3001.yml down
 
 echo "━━━ [1/2] Completed: timeoff ━━━"
 
@@ -117,13 +118,13 @@ export OPENAI_API_KEY_gpt_5_mini='[REDACTED]'
 export PHASE_SWITCH_STALL_STEPS='25'
 export PLAYWRIGHT_HEADLESS='0'
 export PLAYWRIGHT_SLOW_MO='300'
-export PYTHON_BIN='/home/maple/ana/bin/python'
+export PYTHON_BIN="${PROJECT_ROOT}/.venv/bin/python"
 export TIMEOUT_MIN='180'
 export TWO_PHASE='1'
 export OPENAI_API_KEY='[REDACTED]'
 
 echo "[Batch] docker-compose up: nodebb"
-docker compose -f /home/maple/AgentOccam/aiguide_standalone/docker/nodebb_with_coverage_4567.yml up -d
+docker compose -f ${PROJECT_ROOT}/docker/nodebb_with_coverage_4567.yml up -d
 echo "[Batch] Waiting for nodebb health check..."
 for _i in $(seq 1 300); do
   curl -sf -o /dev/null http://localhost:4567 && echo '[Batch] nodebb ready' && break
@@ -133,7 +134,7 @@ done
 echo "[Batch] Running agent on nodebb..."
 bash run_aiguide_python.sh || echo '[Batch] WARNING: nodebb exited with error (continuing batch)'
 echo "[Batch] docker-compose down: nodebb"
-docker compose -f /home/maple/AgentOccam/aiguide_standalone/docker/nodebb_with_coverage_4567.yml down
+docker compose -f ${PROJECT_ROOT}/docker/nodebb_with_coverage_4567.yml down
 
 echo "━━━ [2/2] Completed: nodebb ━━━"
 

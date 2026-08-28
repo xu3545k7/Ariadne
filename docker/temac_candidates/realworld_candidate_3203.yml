@@ -5,6 +5,9 @@
 services:
   realworld:
     container_name: agentoccam-realworld-candidate-3203
+    build:
+      context: ../..
+      dockerfile: docker/realworld/Dockerfile
     image: realworld:latest
     restart: unless-stopped
     command:

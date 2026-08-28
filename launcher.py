@@ -1,4 +1,4 @@
-#!/home/maple/ana/bin/python
+#!/usr/bin/env python3
 """
 Ablation Experiment Launcher — 消融實驗啟動器
 
@@ -211,7 +211,7 @@ AUTS = {
         "compose": "docker/petclinic_with_coverage_8080.yml",
         "coverage_tool": "JaCoCo (Java)",
         "container": "docker-petclinic_with_coverage_8080-1",
-        "image": "petclinic-with-coverage",
+        "image": "springcommunity/spring-petclinic:3.5.6",
         "health": "http://localhost:8080",
         "coverage_port": 8081,
     },
@@ -228,7 +228,7 @@ AUTS = {
         "compose": "docker/faveo_helpdesk_with_coverage_3003.yml",
         "coverage_tool": "Xdebug→Istanbul (PHP)",
         "container": "docker-faveo_helpdesk_with_coverage_3003-1",
-        "image": "faveo-with-coverage",
+        "image": "raisiqueira/faveo-imec:1.2",
         "health": "http://localhost:3003",
         "coverage_port": 3006,
     },
@@ -336,7 +336,7 @@ AUTS = {
         "compose": "docker/temac_candidates/parabank_candidate_3202.yml",
         "coverage_tool": "JaCoCo→Istanbul (Java)",
         "container": "agentoccam-parabank-candidate-3202",
-        "image": "parabank:latest",
+        "image": "parasoft/parabank:latest",
         "health": "http://localhost:3202/parabank/",
         "root_url": "http://localhost:3202/parabank/",
         "coverage_port": 3209,

@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
-BASE = Path("/home/maple/AgentOccam/aiguide_standalone")
+BASE = Path(__file__).resolve().parents[2]
 R1 = BASE / "results/20260812/gadael/20260812_1515_gadael_online-attention"
 R2 = BASE / "results/20260812/gadael/20260812_1616_gadael_online-attention"
 OUT = BASE / "docs/figures/gadael_two_rounds_coverage.png"

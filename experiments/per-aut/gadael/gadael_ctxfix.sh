@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # gadael session-collapse ROOT fix: the context-refresh coverage trick (hard_reset_context)
 # dropped cookies at a mid-run mode-switch; gadael's REST-bootstrap re-login can't be
 # reproduced by the generic auth guard, so the session stayed dead and every admin page after
@@ -6,12 +7,12 @@
 # soft_reset_context (fresh render, session PRESERVED). Stacks with domain bootstrap +
 # networkidle speed + memory config. Clean measure, default role-cycle. 1 run.
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone; PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}; PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/gadael_ctxfix.log
 COMMON="--launch-mode sequential --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 8000"
 GENV="ENABLE_AUTH_BOOTSTRAP=1 ENABLE_GADAEL_DOMAIN_BOOTSTRAP=1 WAIT_READY_NETWORKIDLE_MS=1000 MEMORY_GUARD_TREE_RSS_MB=7000 MEMORY_GUARD_HARD_TREE_RSS_MB=13000 MEMORY_GUARD_MAX_REBUILDS=40 EXPLORE_BUDGET_FLOOR_MINUTES=50"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=== gadael ctxfix up $(date -Is) pid=$$ — waiting for VSCode + idle ==="
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }
 agent_up() { pgrep -u "$USER" -f "agent_launcher.py" >/dev/null 2>&1; }

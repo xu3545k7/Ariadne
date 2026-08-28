@@ -2,8 +2,7 @@
 Type=Application
 Name=Agent Launcher
 Comment=AIGuide parallel AUT launcher (memory guard + reattach)
-Exec=/home/maple/AgentOccam/aiguide_standalone/dist/agent-launcher
-Path=/home/maple/AgentOccam/aiguide_standalone
+Exec=sh -c 'cd "$(dirname "$1")" && exec ./.venv/bin/python agent_launcher.py --gui' sh %k
 Icon=utilities-system-monitor
 Terminal=false
 Categories=Development;Utility;

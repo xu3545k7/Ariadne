@@ -1,10 +1,11 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # 2 more clean online-attention reps (parabank+agilefant) to complete a 3x mean with
 # auditON_baseline (r1). Runs AFTER the audit orchestrator (PID 3009755) drains. Detached.
-cd /home/maple/AgentOccam/aiguide_standalone || exit 1
-source /home/maple/AgentOccam/key.sh 2>/dev/null
-PY=/home/maple/AgentOccam/.venv/bin/python
-LOG=/home/maple/AgentOccam/aiguide_standalone/output_runs/baseline_3x_orchestrator.log
+cd ${PROJECT_ROOT} || exit 1
+source ${PROJECT_ROOT}/key.sh 2>/dev/null
+PY=${PROJECT_ROOT}/.venv/bin/python
+LOG=${PROJECT_ROOT}/output_runs/baseline_3x_orchestrator.log
 AUDITORCH=3009755
 log(){ echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 

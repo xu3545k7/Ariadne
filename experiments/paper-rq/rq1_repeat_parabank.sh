@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # RQ1 "A": parabank n=3 repeats (the ±4pp-variance AUT) to pin the noise-band deltas.
 # Adds runs r2,r3 for baseline + form-off + family-off + resource-off (r1 = the
 # 12-run batch). Launch detached:  setsid nohup ./rq1_repeat_parabank.sh &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/rq1_repeat_parabank.log
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 3000"
 FORM_ENV="AGENT_LAUNCHER_ENV_OVERRIDE=ENABLE_STUCK_FORM_SUBMIT_GUARD,ENABLE_LARGE_FORM_SUBMIT_FIRST ENABLE_STUCK_FORM_SUBMIT_GUARD=0 ENABLE_LARGE_FORM_SUBMIT_FIRST=0"
@@ -13,7 +14,7 @@ FAMILY_ENV="AGENT_LAUNCHER_ENV_OVERRIDE=ENABLE_FAMILY_LOCAL_EXPLORATION_MODE ENA
 FAMILY_CLI="--disable-family-local-exploration-mode"
 
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=================================================================="
 echo "RQ1-A parabank n=3 batch up $(date -Is) pid=$$ — waiting for VSCode"
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Make the gadael number citable: n=3, 60 minutes, with all five navigation fixes.
 #
 # Everything measured since the fixes landed is n=1, and gadael's run-to-run
@@ -15,10 +16,10 @@
 #
 # ~3.5 hours. Launch: setsid nohup ./gadael_n3_60m.sh >/dev/null 2>&1 &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 exec >>"$BASE/gadael_n3_60m.log" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 cd "$BASE" || exit 1
 # shellcheck source=scripts/wait_for_quiet_host.sh
 source "$BASE/scripts/wait_for_quiet_host.sh"

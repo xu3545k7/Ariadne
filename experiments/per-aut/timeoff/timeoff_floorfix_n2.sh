@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Validate the stability fix on timeoff:
 #   Fix 1 (budget floor): EXPLORE_BUDGET_FLOOR_MINUTES=50 — reject the rule-based
 #         BFS "DONE" while <50min elapsed and graph non-trivial; re-seed frontier.
@@ -7,12 +8,12 @@
 # n=2 so we can see whether it is STABLE (not a one-off). Waits for VSCode to close
 # and the machine to be idle, then runs. Launch: setsid nohup ./timeoff_floorfix_n2.sh &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/timeoff_floorfix_n2.log
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 3000"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=================================================================="
 echo "timeoff floorfix n=2 up $(date -Is) pid=$$ — waiting for VSCode + idle"
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }

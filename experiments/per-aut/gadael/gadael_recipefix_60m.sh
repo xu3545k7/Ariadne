@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # 驗證 absence-workflow 修正後的穩定值（type fix + timeline recipe），60 分鐘 n=1。
 # 對照：修前 120 分鐘 server-source 45.48%；修後 15 分鐘已達 49.77%。
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 exec >>"$BASE/gadael_recipefix_60m.log" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 cd "$BASE" || exit 1
 echo ""; echo "=== gadael recipe-fix 60min start $(date -Is) ==="
 "$PY" scripts/poll_gadael_scope_coverage.py --out "docs/experiments/data/gadael_recipefix_60m_timeline.jsonl" --interval 120 --max-minutes 75 &

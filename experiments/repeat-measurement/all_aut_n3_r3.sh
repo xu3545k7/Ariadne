@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # 去硬編碼後的全 AUT n=3 量測（六應用 × 3 輪 × 60 分鐘）。
 #
 # ENABLE_AUT_SPECIFIC_RECIPES 不設 → 預設 0 = 零 AUT 專屬行為。
@@ -20,8 +21,8 @@
 #
 # Launch: setsid nohup ./experiments/repeat-measurement/all_aut_n3_r3.sh >/dev/null 2>&1 &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/all_aut_n3_r3.log
 # --no-stop-existing 是必要的：launcher 預設會 _terminate_agents() 殺掉其他 agent
 # 並 _stop_all_aut_containers()，併行時後啟動者會把先啟動者整輪端掉。
@@ -31,7 +32,7 @@ TOE="ROLE_CYCLE_DISABLE_OVERRIDE=1 EXPLORE_BUDGET_FLOOR_MINUTES=50"
 GAD="ENABLE_AUTH_BOOTSTRAP=1 ENABLE_GADAEL_DOMAIN_BOOTSTRAP=1 EXPLORE_BUDGET_FLOOR_MINUTES=55"
 
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 cd "$BASE" || exit 1
 # shellcheck source=scripts/wait_for_quiet_host.sh
 source "$BASE/scripts/wait_for_quiet_host.sh"

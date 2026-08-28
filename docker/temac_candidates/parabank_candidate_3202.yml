@@ -5,23 +5,13 @@
 services:
   parabank:
     container_name: agentoccam-parabank-candidate-3202
-    image: parabank:latest
+    image: parasoft/parabank:latest
     restart: unless-stopped
     ports:
       - "3202:8080"
       - "3216:61616"
-      - "3209:6969"
-    volumes:
-      - ../jacoco_http_adapter.py:/usr/local/CoverageServer/app.py:ro
-      - ../parabank_init_schema.java:/usr/local/CoverageServer/parabank_init_schema.java:ro
-    environment:
-      JACOCO_CLI: /usr/local/CoverageServer/jacococli.jar
-      JACOCO_HOST: 127.0.0.1
-      JACOCO_PORT: "9527"
-      CLASS_FILES: /usr/local/tomcat/webapps/parabank/WEB-INF/classes
-      ADAPTER_PORT: "6969"
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/parabank/ >/dev/null 2>&1 || curl -fsS http://localhost:8080/ >/dev/null 2>&1 || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/parabank/ >/dev/null 2>&1 || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 30

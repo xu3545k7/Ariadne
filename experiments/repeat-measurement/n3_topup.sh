@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Top up to n=3 per AUT (realworld/4gaboards/agilefant/gadael were n=2), then emit a CSV of
 # ALL runs. Each AUT's 3 runs share one config:
 #   realworld/4gaboards/agilefant : standard (global fixes only)
@@ -6,11 +7,11 @@
 #   parabank: standard  [s_parabank r1-3 already done]
 #   timeoff : role-cycle off + budget-floor  [val r1/r2 + s_timeoff already done]
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone; PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}; PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/n3_topup.log
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 8000"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=== n=3 topup up $(date -Is) pid=$$ — waiting for VSCode + idle ==="
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }
 agent_up() { pgrep -u "$USER" -f "agent_launcher.py" >/dev/null 2>&1; }

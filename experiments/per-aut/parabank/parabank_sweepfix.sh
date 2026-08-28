@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # parabank fix v2: (1) DynSelect-coerced real account seeded into resource pool (billpay
 # account reuse), and (2) completeness sweep pinned to the SUBMITTED form (billpay.htm has
 # 4 forms; sweep scoped to the wrong one -> payee form posted empty -> "Payee name is
 # required"). Expect is-required down, transactions complete, coverage stable nearer 43.
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone; PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}; PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/parabank_sweepfix.log
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 8000"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=== parabank sweepfix n=3 up $(date -Is) pid=$$ — waiting for VSCode + idle ==="
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }
 agent_up() { pgrep -u "$USER" -f "agent_launcher.py" >/dev/null 2>&1; }

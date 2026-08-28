@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Test the user's insight: the old memory-capped runs hit 47% in 6 steps / 49% total by staying
 # PURE ADMIN with zero churn (1 role switch, 0 collapse, 0 context-refresh). The full-mechanism
 # runs wander (role-cycle, collapses) and only reach 44-45 in 60min. So strip the churn:
 # admin-only (ROLE_CYCLE_DISABLE_OVERRIDE) + session-preserving context refresh (soft_reset) +
 # networkidle speed + memory. Prediction: replicate the old efficiency -> ~48-49%, past the 45 cap.
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone; PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}; PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/gadael_adminfocus.log
 COMMON="--launch-mode sequential --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 8000"
 GENV="ROLE_CYCLE_DISABLE_OVERRIDE=1 CONTEXT_REFRESH_PRESERVE_SESSION=1 ENABLE_AUTH_BOOTSTRAP=1 ENABLE_GADAEL_DOMAIN_BOOTSTRAP=1 WAIT_READY_NETWORKIDLE_MS=1000 MEMORY_GUARD_TREE_RSS_MB=7000 MEMORY_GUARD_HARD_TREE_RSS_MB=13000 MEMORY_GUARD_MAX_REBUILDS=40 EXPLORE_BUDGET_FLOOR_MINUTES=50"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=== gadael admin-focus up $(date -Is) pid=$$ — waiting for VSCode + idle ==="
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }
 agent_up() { pgrep -u "$USER" -f "agent_launcher.py" >/dev/null 2>&1; }

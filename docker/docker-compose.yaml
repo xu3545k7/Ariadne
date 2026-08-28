@@ -4,7 +4,7 @@ services:
   # Faveo PHP/Apache 應用（測試目標）
   aiguide-faveo:
     build:
-      context: /home/maple/AgentOccam/web-crawler/git-repository/aiguide_crawler/src/main/java/server_instance/dockerFile/faveo
+      context: ./faveo
       dockerfile: Dockerfile
     container_name: aiguide-faveo
     environment:
@@ -14,8 +14,6 @@ services:
       - MYSQL_DB=faveo
     ports:
       - "8000:80"
-    volumes:
-      - /home/maple/AgentOccam/web-crawler/git-repository/aiguide_crawler/src/main/java/server_instance/dockerFile/faveo/faveo-helpdesk:/var/www/html
     depends_on:
       - mysql
     networks:
@@ -51,7 +49,7 @@ services:
   # PlaywrightAuditor 測試容器
   aiguide-auditor:
     build:
-      context: /home/maple/AgentOccam/web-crawler/git-repository/aiguide_python
+      context: ..
       dockerfile: docker/Dockerfile.auditor
     container_name: aiguide-auditor
     environment:
@@ -60,7 +58,7 @@ services:
       - FAVEO_URL=http://aiguide-faveo:80
       - PYTHONUNBUFFERED=1
     volumes:
-      - /home/maple/AgentOccam/web-crawler/git-repository/aiguide_python:/src
+      - ..:/src
     depends_on:
       aiguide-faveo:
         condition: service_healthy

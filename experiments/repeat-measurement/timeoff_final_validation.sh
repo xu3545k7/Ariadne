@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # FINAL validation of the login-bounce fix (session_established-gated dead-target guard):
 #   - timeoff n=2: confirm the fix is COMPLETE — exactly 1 legit login, then ~0 spurious
 #     re-logins (login-submits should collapse from 445 to a handful), both runs 60+.
@@ -7,12 +8,12 @@
 #     doesn't hurt a normal-login AUT).
 # All timeoff fixes on. Waits for VSCode + idle. Launch: setsid nohup ./timeoff_final_validation.sh &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/timeoff_final_validation.log
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 3000"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=================================================================="
 echo "FINAL validation up $(date -Is) pid=$$ — waiting for VSCode + idle"
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }

@@ -1,7 +1,7 @@
 from pathlib import Path
 
 
-ROOT = Path("/home/maple/AgentOccam/aiguide_standalone")
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_parabank_bootstrap_script_contains_register_and_login_verification():

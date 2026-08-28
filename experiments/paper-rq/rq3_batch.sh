@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # RQ3 n=3 completion: chained AFTER the RQ1-A parabank batch. Brings every RQ3 AUT
 # to three current-code online-attention rounds. gadael/agilefant/timeoff already
 # have round-1 (12-run batch) so need +2; parabank is covered by the A batch;
 # realworld/4gaboards had only old-code/wrong-profile runs so need all 3.
 # Launch detached:  setsid nohup ./rq3_batch.sh &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/rq3_batch.log
 A_LOG=$BASE/rq1_repeat_parabank.log
 COMPOSE_GADAEL=$BASE/docker/temac_candidates/gadael_candidate_3201.yml
@@ -14,7 +15,7 @@ COMMON="--launch-mode sequential --no-stop-existing --profile online-attention -
 GADAEL_ENV="ENABLE_AUTH_BOOTSTRAP=1 ENABLE_GADAEL_DOMAIN_BOOTSTRAP=1 MEMORY_GUARD_TREE_RSS_MB=5500 MEMORY_GUARD_HARD_TREE_RSS_MB=6500"
 
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=================================================================="
 echo "RQ3 batch up $(date -Is) pid=$$ — waiting for VSCode gone AND RQ1-A complete"
 

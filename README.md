@@ -45,14 +45,13 @@ the AUT images: **[INSTALL.md](docs/INSTALL.md)**.
 
 ## 2. Set up your API key
 
-Keys live in `key.sh` **at the repository root — one level above this
-directory**. `setup_env.sh` creates it from the template if it is missing;
-otherwise:
+Keys live in `key.sh` at the repository root. `setup_env.sh` creates it from
+the template if one is available; otherwise:
 
 ```bash
-cp ../key.sh.example ../key.sh
-chmod 600 ../key.sh
-nano ../key.sh
+touch key.sh
+chmod 600 key.sh
+nano key.sh
 ```
 
 Fill in the key for the model you intend to use:
@@ -70,7 +69,7 @@ cannot silently shadow the right one. `key.sh` then derives the unified
 
 Two ways it reaches a run, both fine:
 
-- `source ../key.sh` in your shell before running anything on the command line;
+- `source ./key.sh` in your shell before running anything on the command line;
 - the GUI launcher and `parallel_env.py` source it themselves, so **the GUI
   needs no pre-sourced shell**.
 
@@ -156,7 +155,7 @@ then paste the command onto a server.
 ## 5. Running from the command line
 
 ```bash
-source ../key.sh
+source ./key.sh
 python agent_launcher.py --launch-mode sequential --profile online-attention \
        --rule-min 30 --max-steps 8000 --group-id myrun gadael
 ```

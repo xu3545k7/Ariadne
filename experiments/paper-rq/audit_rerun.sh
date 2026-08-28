@@ -1,10 +1,11 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Re-run of the two groups that failed on the os-NameError bug (now fixed):
 #   auditOFF_valid (patched override, audit truly OFF) + cleanbase_r3 (3rd clean baseline).
-cd /home/maple/AgentOccam/aiguide_standalone || exit 1
-source /home/maple/AgentOccam/key.sh 2>/dev/null
-PY=/home/maple/AgentOccam/.venv/bin/python
-LOG=/home/maple/AgentOccam/aiguide_standalone/output_runs/audit_rerun_orchestrator.log
+cd ${PROJECT_ROOT} || exit 1
+source ${PROJECT_ROOT}/key.sh 2>/dev/null
+PY=${PROJECT_ROOT}/.venv/bin/python
+LOG=${PROJECT_ROOT}/output_runs/audit_rerun_orchestrator.log
 log(){ echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 
 log "=================================================================="

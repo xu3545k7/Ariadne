@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Does opening navigation menus actually reach the routes that were unreachable?
 #
 # Baseline is vx2g: gadael, 30 minutes, same profile and settings, run before
@@ -18,11 +19,11 @@
 #
 # Launch: setsid nohup ./experiments/navigation-fixes/verify_menu_reveal.sh >/dev/null 2>&1 &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 GID=vx3g
 exec >>"$BASE/verify_menu_reveal.log" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 cd "$BASE" || exit 1
 # shellcheck source=scripts/wait_for_quiet_host.sh
 source "$BASE/scripts/wait_for_quiet_host.sh"

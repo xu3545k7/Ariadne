@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
-BASE = Path("/home/maple/AgentOccam/aiguide_standalone")
+BASE = Path(__file__).resolve().parents[2]
 TIMELINE = BASE / "docs/experiments/data/gadael_120min_scope_timeline.jsonl"
 OUT = BASE / "docs/figures/gadael_120min_still_climbing.png"
 

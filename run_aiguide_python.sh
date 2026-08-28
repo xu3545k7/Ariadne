@@ -44,8 +44,6 @@ if [ -z "${PYTHON_BIN:-}" ]; then
     PYTHON_BIN="${AIGUIDE_PYTHON}"
   elif [ -x "${script_dir}/.venv/bin/python" ]; then
     PYTHON_BIN="${script_dir}/.venv/bin/python"
-  elif [ -x "/home/maple/ana/bin/python" ]; then
-    PYTHON_BIN="/home/maple/ana/bin/python"
   else
     PYTHON_BIN="$(command -v python3 || echo python3)"
   fi

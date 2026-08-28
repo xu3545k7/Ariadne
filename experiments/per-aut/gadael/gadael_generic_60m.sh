@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # 驗證「零 AUT 專屬硬編碼」：ENABLE_AUT_SPECIFIC_RECIPES 不設（預設 0），
 # 請假時間軸只能靠通用的 graphic_region_select 觸及。
 #
@@ -10,10 +11,10 @@
 # 會先等 VSCode 關閉再開跑 —— gadael 的 DOM 很肥，VSCode 同時開著會撞 memory
 # guard 或被 OOM 殺掉（實測 8 分鐘處整輪陣亡）。
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 exec >>"$BASE/gadael_generic_60m.log" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 cd "$BASE" || exit 1
 
 # shellcheck source=scripts/wait_for_quiet_host.sh

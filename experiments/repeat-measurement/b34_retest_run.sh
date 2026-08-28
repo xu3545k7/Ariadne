@@ -1,9 +1,10 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # B3 (family-local) + B4 (role-cycle) re-test via AGENT_LAUNCHER_ENV_FORCE (last-mile force).
-cd /home/maple/AgentOccam/aiguide_standalone || exit 1
-source /home/maple/AgentOccam/key.sh 2>/dev/null
-PY=/home/maple/AgentOccam/.venv/bin/python
-LOG=/home/maple/AgentOccam/aiguide_standalone/output_runs/b34_retest.log
+cd ${PROJECT_ROOT} || exit 1
+source ${PROJECT_ROOT}/key.sh 2>/dev/null
+PY=${PROJECT_ROOT}/.venv/bin/python
+LOG=${PROJECT_ROOT}/output_runs/b34_retest.log
 log(){ echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 lanes(){ if pgrep -f "vscode-server|/usr/share/code|[p]ylance|jdt_ws" >/dev/null 2>&1; then echo 2; else echo 3; fi; }
 # group|aut|FORCE(space-sep K=V)|verifyregex

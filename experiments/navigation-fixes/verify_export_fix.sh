@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Causal check for the export/download fix, on the one AUT where the blocker was
 # actually measured: agilefant's #generateTree_generateExcel was perceived
 # 31/39/54 times across the n=3 rounds and clicked 0 times, because
@@ -23,11 +24,11 @@
 #
 # Launch: setsid nohup ./experiments/navigation-fixes/verify_export_fix.sh >/dev/null 2>&1 &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 GROUP=vexp
 exec >>"$BASE/verify_export_fix.log" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 cd "$BASE" || exit 1
 # shellcheck source=scripts/wait_for_quiet_host.sh
 source "$BASE/scripts/wait_for_quiet_host.sh"

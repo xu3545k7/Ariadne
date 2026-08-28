@@ -1,4 +1,5 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Ablation B (single-factor removal) — 1 repeat, online-attention base, parabank + agilefant.
 # Auto-starts AFTER the current launcher batch fully drains. Detached (survives VSCode close).
 # Runs sequentially; each AUT gets a 60-min budget.
@@ -6,11 +7,11 @@
 #   B10 INLINE_EDIT_WIDGET=0                   (inline-edit/create widget OFF)
 #   B11 ENABLE_ONLINE_ATTENTION_AUDIT=0        (attention audit OFF)
 #   B12 ENABLE_RESOURCE_DEPENDENCY_CHAINS=1    (resource-chain planning ON)
-cd /home/maple/AgentOccam/aiguide_standalone || exit 1
-source /home/maple/AgentOccam/key.sh 2>/dev/null
-PY=/home/maple/AgentOccam/.venv/bin/python
-LOG=/home/maple/AgentOccam/aiguide_standalone/output_runs/ablation_B_orchestrator.log
-STATE=/home/maple/AgentOccam/aiguide_standalone/.agent_launcher_active_runs.json
+cd ${PROJECT_ROOT} || exit 1
+source ${PROJECT_ROOT}/key.sh 2>/dev/null
+PY=${PROJECT_ROOT}/.venv/bin/python
+LOG=${PROJECT_ROOT}/output_runs/ablation_B_orchestrator.log
+STATE=${PROJECT_ROOT}/.agent_launcher_active_runs.json
 log(){ echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 
 active(){

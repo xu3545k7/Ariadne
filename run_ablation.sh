@@ -342,7 +342,11 @@ export LLM_PROVIDER="${LLM_PROVIDER:-openai}"
 # Targeted planning uses GPT-4o for its four reasoning/planning agents. Respect an
 # explicit override for ablations, and otherwise match that benchmark model.
 export LLM_MODEL="${LLM_MODEL:-gpt-4o}"
-source /home/maple/AgentOccam/key.sh
+KEY_FILE="${AIGUIDE_KEY_FILE:-${SCRIPT_DIR}/key.sh}"
+if [ -f "${KEY_FILE}" ]; then
+  # shellcheck disable=SC1090
+  source "${KEY_FILE}"
+fi
 export OPENAI_API_KEY="${OPENAI_API_KEY:-${OPENAI_API_KEY_gpt_4o:-${OPENAI_API_KEY_gpt_4o_mini:-${OPENAI_API_KEY_gpt_5_mini:-}}}}"
 
 export ENABLE_LLM_DIAGNOSTIC=1

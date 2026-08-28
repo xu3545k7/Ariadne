@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Validate the POST-AUTH LOGIN-BOUNCE fix. Root cause of timeoff instability:
 # once authenticated, BFS kept enqueuing /login, the agent re-submitted the login
 # form as a normal form, the app redirected back, and it bounced /login<->/calendar
@@ -7,12 +8,12 @@
 # All fixes on. n=2 for stability. Waits for VSCode + idle.
 # Launch: setsid nohup ./experiments/per-aut/timeoff/timeoff_bouncefix_n2.sh &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/timeoff_bouncefix_n2.log
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 3000"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=================================================================="
 echo "timeoff bouncefix n=2 up $(date -Is) pid=$$ — waiting for VSCode + idle"
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }

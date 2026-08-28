@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # timeoff n=3 on a FRESH machine: waits for VSCode to close (frees RAM/CPU so each
 # step runs faster -> enough steps in the 60-min budget to fully explore -> stable
 # 60+). role-cycle disabled (avoids the stall-switch to the dead-end admin role).
 # Launch detached:  setsid nohup ./timeoff_fresh_n3.sh &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/timeoff_fresh_n3.log
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 3000"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=================================================================="
 echo "timeoff fresh n=3 up $(date -Is) pid=$$ — waiting for VSCode to close"
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }

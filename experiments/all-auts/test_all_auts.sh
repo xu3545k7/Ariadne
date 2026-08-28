@@ -1,4 +1,5 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # ============================================================================
 # test_all_auts.sh — 啟動器測試：逐一測試每個 AUT 15分鐘 + 覆蓋率蒐集
 #
@@ -15,7 +16,7 @@
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PYTHON_BIN="${PYTHON_BIN:-/home/maple/ana/bin/python}"
+PYTHON_BIN="${PYTHON_BIN:-${PROJECT_ROOT}/.venv/bin/python}"
 LOGDIR="${SCRIPT_DIR}/test_all_auts_logs"
 SUMMARY="${LOGDIR}/summary.txt"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
@@ -23,7 +24,7 @@ TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 mkdir -p "$LOGDIR"
 
 # Source API keys
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 
 log() { echo "[$(date '+%H:%M:%S')] $*" | tee -a "$SUMMARY"; }
 

@@ -1,4 +1,5 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Full-on run against NodeBB (2h exploration + 30min DeepAudit)
 # Usage: nohup bash run_nodebb_audit.sh > /dev/null 2>&1 &
 set -euo pipefail
@@ -52,7 +53,7 @@ export LLM_CLASSIFY=1
 export LLM_FILL=1
 export LLM_PROVIDER=openai
 export LLM_MODEL=gpt-4o-mini
-source /home/maple/AgentOccam/key.sh
+source ${PROJECT_ROOT}/key.sh
 export OPENAI_API_KEY="${OPENAI_API_KEY_gpt_4o_mini}"
 
 export ENABLE_LLM_DIAGNOSTIC=1

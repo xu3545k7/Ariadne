@@ -1,12 +1,13 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Attention-audit isolation — runs AFTER ablation_B_run.sh (PID-based wait) drains.
 # Pure single-factor on the audit: online-attention (audit ON) vs online-attention+env(audit OFF).
 # No profile differs from online-attention only in the audit, so env override is the ONLY
 # pure test; we AUTO-VERIFY the child actually received ENABLE_ONLINE_ATTENTION_AUDIT=0.
-cd /home/maple/AgentOccam/aiguide_standalone || exit 1
-source /home/maple/AgentOccam/key.sh 2>/dev/null
-PY=/home/maple/AgentOccam/.venv/bin/python
-LOG=/home/maple/AgentOccam/aiguide_standalone/output_runs/ablation_audit_orchestrator.log
+cd ${PROJECT_ROOT} || exit 1
+source ${PROJECT_ROOT}/key.sh 2>/dev/null
+PY=${PROJECT_ROOT}/.venv/bin/python
+LOG=${PROJECT_ROOT}/output_runs/ablation_audit_orchestrator.log
 BORCH=1852361   # ablation_B_run.sh orchestrator pid
 log(){ echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 

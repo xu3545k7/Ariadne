@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # RQ1 ablation full matrix: waits for VSCode to exit, then runs baselines + single-
 # factor ablations (each ablation on 2 AUTs, per the RQ1 table), all LLM-ON to match
 # the thesis online-attention baseline. Launch detached:
 #   setsid nohup ./rq1_ablation_batch.sh &
 set -u
 
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/rq1_ablation_batch.log
 COMPOSE_GADAEL=$BASE/docker/temac_candidates/gadael_candidate_3201.yml
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 3000"
 
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 
 echo "=================================================================="
 echo "RQ1 full-matrix batch up $(date -Is) pid=$$ — waiting for VSCode to exit"

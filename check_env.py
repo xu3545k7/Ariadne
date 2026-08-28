@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = Path(__file__).resolve().parent
 
 OK, WARN, BAD = "OK  ", "WARN", "FAIL"
 
@@ -220,8 +220,8 @@ def check_aut_assets() -> None:
         "ntutselab/keystonejs_with_coverage",
         "ntutselab/mern_forum_app",
         "nodebb-with-coverage-fixed",
-        "petclinic-with-coverage",
-        "faveo-with-coverage",
+        "springcommunity/spring-petclinic:3.5.6",
+        "raisiqueira/faveo-imec:1.2",
         "phpmyadmin-with-coverage",
     }
     have = sorted(wanted & present)

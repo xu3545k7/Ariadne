@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Full 6-AUT re-validation after the global login-fix changes (form_success_detector,
 # blackbox_login, main.py guards). Confirms each AUT stably reaches near its max AND that
 # the global code changes did not regress the other 5 AUTs. n=2 each, time-bound 60min
@@ -8,12 +9,12 @@
 #   others : standard config (isolates the effect of the global code fixes).
 # Launch: setsid nohup ./experiments/repeat-measurement/all_aut_validation.sh &
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/all_aut_validation.log
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 8000"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 echo "=================================================================="
 echo "ALL-AUT validation up $(date -Is) pid=$$ — waiting for VSCode + idle"
 vscode_running() { local p; for p in $(pgrep -u "$USER" code 2>/dev/null); do readlink -f "/proc/$p/exe" 2>/dev/null | grep -q "^/snap/code/" && return 0; done; return 1; }

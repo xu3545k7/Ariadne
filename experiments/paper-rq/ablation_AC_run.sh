@@ -1,11 +1,12 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Focused Ablation A (2x2 profiles) + Ablation C (policy x AUT) — 1 rep each.
 # AUTs: parabank, agilefant, 4gaboards. Runs AFTER audit_rerun (3727464) drains. Detached.
 # Every Ablation-C run uses AGENT_LAUNCHER_ENV_OVERRIDE + auto-VERIFY the toggled flag.
-cd /home/maple/AgentOccam/aiguide_standalone || exit 1
-source /home/maple/AgentOccam/key.sh 2>/dev/null
-PY=/home/maple/AgentOccam/.venv/bin/python
-LOG=/home/maple/AgentOccam/aiguide_standalone/output_runs/ablation_AC_orchestrator.log
+cd ${PROJECT_ROOT} || exit 1
+source ${PROJECT_ROOT}/key.sh 2>/dev/null
+PY=${PROJECT_ROOT}/.venv/bin/python
+LOG=${PROJECT_ROOT}/output_runs/ablation_AC_orchestrator.log
 PREV=3727464   # audit_rerun orchestrator
 log(){ echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 

@@ -1,12 +1,8 @@
 services:
   faveo_helpdesk_with_coverage_3003:
-    build:
-      context: ./faveo
-      dockerfile: Dockerfile
-    image: faveo-with-coverage
+    image: raisiqueira/faveo-imec:1.2
     ports:
-      - "3003:80"
-      - "3006:8081"   # Coverage adapter (Istanbul-compatible API)
+      - "3003:8080"
     depends_on:
       faveo_mysql:
         condition: service_healthy
@@ -16,7 +12,7 @@ services:
       - DB_USERNAME=root
       - DB_PASSWORD=secret
     healthcheck:
-      test: ["CMD", "curl", "-sf", "-o", "/dev/null", "http://localhost:80/"]
+      test: ["CMD", "curl", "-sf", "-o", "/dev/null", "http://localhost:8080/"]
       interval: 10s
       timeout: 5s
       retries: 30

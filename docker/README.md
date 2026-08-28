@@ -19,7 +19,7 @@ aiguide_python/
 ### 1. 構建並啟動環境
 
 ```bash
-cd /home/maple/AgentOccam/web-crawler/git-repository/aiguide_python
+cd "$(git rev-parse --show-toplevel)"
 docker-compose -f docker/docker-compose.yaml up -d
 ```
 

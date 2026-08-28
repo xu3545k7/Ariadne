@@ -17,7 +17,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(dirname "${SCRIPT_DIR}")"
+REPO_ROOT="${SCRIPT_DIR}"
 
 USE_VENV=0
 WITH_DEV=0
@@ -55,7 +55,6 @@ pick_python() {
   if [[ -n "${PYTHON_BIN:-}" && -x "${PYTHON_BIN}" ]]; then echo "${PYTHON_BIN}"; return; fi
   if [[ -n "${AIGUIDE_PYTHON:-}" && -x "${AIGUIDE_PYTHON}" ]]; then echo "${AIGUIDE_PYTHON}"; return; fi
   if [[ -x "${SCRIPT_DIR}/.venv/bin/python" ]]; then echo "${SCRIPT_DIR}/.venv/bin/python"; return; fi
-  if [[ -x "/home/maple/ana/bin/python" ]]; then echo "/home/maple/ana/bin/python"; return; fi
   for cand in python3 python; do
     if command -v "$cand" >/dev/null 2>&1; then command -v "$cand"; return; fi
   done

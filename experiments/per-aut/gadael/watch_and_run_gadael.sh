@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Wait for VSCode to fully exit, then run the Gadael datepicker-fix confirmation run.
 # Launch detached:  setsid nohup ./watch_and_run_gadael.sh &
 set -u
 
-BASE=/home/maple/AgentOccam/aiguide_standalone
+BASE=${PROJECT_ROOT}
 LOG=$BASE/gadael_dpfix19.log          # repo path on purpose: /tmp is wiped by reboot
-PY=/home/maple/AgentOccam/.venv/bin/python
+PY=${PROJECT_ROOT}/.venv/bin/python
 GROUP=gadael_dpfix19
 
 # Match on the resolved executable, not the cmdline: a `pgrep -f /snap/code/` would

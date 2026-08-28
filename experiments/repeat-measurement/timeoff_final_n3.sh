@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Two more timeoff rounds with role-cycle disabled (ROLE_CYCLE_DISABLE_OVERRIDE=1)
 # to complete timeoff n=3 (with timeoff_norc = round 1). Then print the final RQ3
 # six-AUT table with timeoff annotated. Runs immediately, detached.
 set -u
-BASE=/home/maple/AgentOccam/aiguide_standalone
-PY=/home/maple/AgentOccam/.venv/bin/python
+BASE=${PROJECT_ROOT}
+PY=${PROJECT_ROOT}/.venv/bin/python
 LOG=$BASE/timeoff_final_n3.log
 COMMON="--launch-mode sequential --no-stop-existing --profile online-attention --rule-min 60 --planning-min 0 --deep-min 0 --max-steps 3000"
 exec >>"$LOG" 2>&1
-source /home/maple/AgentOccam/key.sh 2>/dev/null || true
+source ${PROJECT_ROOT}/key.sh 2>/dev/null || true
 cd "$BASE" || exit 1
 echo "=== timeoff n=3 finalize up $(date -Is) pid=$$ ==="
 

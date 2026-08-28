@@ -13,18 +13,13 @@ import sys
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPT_DIR.parent
-
-# Kept last in each chain: the original hardcoded values, so this machine's
-# existing runs resolve identically to before.
-_LEGACY_PYTHON = Path("/home/maple/ana/bin/python")
-_LEGACY_KEY_FILE = Path("/home/maple/AgentOccam/key.sh")
+REPO_ROOT = SCRIPT_DIR
 
 
 def resolve_python_bin(base_dir: Path | None = None) -> str:
     """Return the interpreter the run scripts should use for main.py.
 
-    Order: AIGUIDE_PYTHON → project .venv → legacy conda python → the running
+    Order: AIGUIDE_PYTHON → project .venv → the running
     interpreter.  The last one is always valid, so this never returns a path
     that does not exist.
 
@@ -37,7 +32,7 @@ def resolve_python_bin(base_dir: Path | None = None) -> str:
         return explicit
 
     project = Path(base_dir) if base_dir is not None else SCRIPT_DIR
-    for candidate in (project / ".venv" / "bin" / "python", _LEGACY_PYTHON):
+    for candidate in (project / ".venv" / "bin" / "python",):
         if candidate.exists():
             return str(candidate)
 
@@ -50,7 +45,7 @@ def resolve_python_bin(base_dir: Path | None = None) -> str:
 def resolve_key_file(base_dir: Path | None = None) -> Path | None:
     """Return the key.sh to source for API keys, or None if there is none.
 
-    Order: AIGUIDE_KEY_FILE → key.sh beside the project dir → legacy path.
+    Order: AIGUIDE_KEY_FILE → key.sh in the project directory.
     """
     explicit = os.environ.get("AIGUIDE_KEY_FILE", "").strip()
     if explicit:
@@ -58,7 +53,7 @@ def resolve_key_file(base_dir: Path | None = None) -> Path | None:
         return path if path.exists() else None
 
     project = Path(base_dir) if base_dir is not None else SCRIPT_DIR
-    for candidate in (project.parent / "key.sh", REPO_ROOT / "key.sh", _LEGACY_KEY_FILE):
+    for candidate in (project / "key.sh", REPO_ROOT / "key.sh"):
         if candidate.exists():
             return candidate
     return None

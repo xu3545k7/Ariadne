@@ -1,4 +1,5 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # One-key launch for the online-attention variants. Sources key.sh so the LLM key is
 # live (avoids the 401 contamination), then runs via agent_launcher.
 #
@@ -16,7 +17,7 @@ fi
 AUTS="${*:-parabank}"
 
 # Live API key (model-specific key survives; see parallel_env _env_or_value fix)
-[ -f /home/maple/AgentOccam/key.sh ] && source /home/maple/AgentOccam/key.sh
+[ -f ${PROJECT_ROOT}/key.sh ] && source ${PROJECT_ROOT}/key.sh
 
 echo "launching profile='$PROFILE' for: $AUTS  (60-min budget)"
 

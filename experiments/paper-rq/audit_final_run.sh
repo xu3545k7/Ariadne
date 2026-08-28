@@ -1,11 +1,12 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Valid attention-audit single-factor test (using the AGENT_LAUNCHER_ENV_OVERRIDE patch)
 # + one more clean online-attention baseline. Runs AFTER the audit orchestrator (3009755)
 # drains. Detached. Auto-VERIFY that the audit flag actually reached the child as 0.
-cd /home/maple/AgentOccam/aiguide_standalone || exit 1
-source /home/maple/AgentOccam/key.sh 2>/dev/null
-PY=/home/maple/AgentOccam/.venv/bin/python
-LOG=/home/maple/AgentOccam/aiguide_standalone/output_runs/audit_final_orchestrator.log
+cd ${PROJECT_ROOT} || exit 1
+source ${PROJECT_ROOT}/key.sh 2>/dev/null
+PY=${PROJECT_ROOT}/.venv/bin/python
+LOG=${PROJECT_ROOT}/output_runs/audit_final_orchestrator.log
 PREV=3009755   # audit orchestrator (auditOFF_env) still running
 log(){ echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 

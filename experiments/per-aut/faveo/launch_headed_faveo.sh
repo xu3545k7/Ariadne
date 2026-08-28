@@ -1,9 +1,10 @@
 #!/bin/bash
+PROJECT_ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 # Quick headed-mode launch for Faveo testing (30 steps max)
 set -euo pipefail
 
 cd "$(dirname "$0")"
-source /home/maple/AgentOccam/key.sh
+source ${PROJECT_ROOT}/key.sh
 
 export AUT_NAME=faveo
 export AUT_PORT=3003
@@ -60,4 +61,4 @@ echo "[launch] CWD=$(pwd)"
 echo "[launch] Starting headed Faveo agent (max_steps=${MAX_AGENT_STEPS})..."
 headed_run_dir="results/headed_faveo_$(date +%Y%m%d_%H%M%S)"
 mkdir -p "${headed_run_dir}/logs"
-exec /home/maple/ana/bin/python main.py 2>&1 | tee "${headed_run_dir}/logs/run_python.log"
+exec ${PROJECT_ROOT}/.venv/bin/python main.py 2>&1 | tee "${headed_run_dir}/logs/run_python.log"
